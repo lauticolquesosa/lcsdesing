@@ -121,6 +121,10 @@
       c.el.style.setProperty('--o', (cos > 0 ? 1 - cos * .5 : 1).toFixed(2));
     }
     phrases(p);
+    // el texto del hero se apaga y sube mientras el hero se va: nunca queda debajo del panel claro
+    const hr = hero.getBoundingClientRect(), hh = Math.min(hr.height, innerHeight);
+    const hf = Math.min(1, Math.max(0, (hr.bottom - hh * .3) / (hh * .55)));
+    hero.style.setProperty('--hf', hf.toFixed(3));
     if (visible && !document.hidden && !reduce) raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -136,7 +140,7 @@
   });
 
   /* ---------- frases a máquina ---------- */
-  const phs = [...hero.querySelectorAll('.chero__ph')];
+  const phs = [...hero.querySelectorAll('.chero__ph, [data-type]')];
   const caret = document.createElement('span');
   caret.className = 'chero__caret';
   caret.setAttribute('aria-hidden', 'true');
@@ -195,6 +199,7 @@
     }
   }
   const start = () => {
+    if (!phs.length) return;
     ready = true;
     type(0);
     // fuera de la portada, las frases se alternan solas

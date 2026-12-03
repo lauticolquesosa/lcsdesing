@@ -1,0 +1,186 @@
+[
+{
+"key": "web-p15",
+"p": "p15",
+"name": "Hierronort",
+"cat": "Distribuidora de hierro · Salta",
+"cover": "/assets/hierronort.webp",
+"set": "/assets/hierronort-600.webp 600w, /assets/hierronort-900.webp 900w, /assets/hierronort.webp 1200w"
+},
+{
+"key": "web-p22",
+"p": "p22",
+"name": "PReMeVetNOA",
+"cat": "Policlínico veterinario · Salta",
+"cover": "/assets/premevet.webp",
+"set": "/assets/premevet-600.webp 600w, /assets/premevet-900.webp 900w, /assets/premevet.webp 1200w"
+},
+{
+"key": "web-p16",
+"p": "p16",
+"name": "Paravicini Arquitectura",
+"cat": "Estudio de arquitectura · Salta",
+"cover": "/assets/paravicini-v3.webp",
+"set": "/assets/paravicini-v3-600.webp 600w, /assets/paravicini-v3-900.webp 900w, /assets/paravicini-v3.webp 1200w"
+},
+{
+"key": "web-p23",
+"p": "p23",
+"name": "Mundo Verde",
+"cat": "Paisajismo · Salta y Jujuy",
+"cover": "/assets/mundoverde.webp",
+"set": "/assets/mundoverde-600.webp 600w, /assets/mundoverde-900.webp 900w, /assets/mundoverde.webp 1200w"
+},
+{
+"key": "web-p1",
+"p": "p1",
+"name": "La Vaca",
+"cat": "Bar de barrio · Grand Bourg, Salta",
+"cover": "/assets/lavaca-v16.webp",
+"set": "/assets/lavaca-v16-600.webp 600w, /assets/lavaca-v16-900.webp 900w, /assets/lavaca-v16.webp 1200w"
+},
+{
+"key": "web-p6",
+"p": "p6",
+"name": "IPV",
+"cat": "Diseño Web · Salta",
+"cover": "/assets/ipv-v2.webp",
+"set": "/assets/ipv-v2-600.webp 600w, /assets/ipv-v2-900.webp 900w, /assets/ipv-v2.webp 1200w"
+},
+{
+"key": "web-p27",
+"p": "p27",
+"name": "Fili Helados",
+"cat": "Heladería artesanal · Salta",
+"cover": "/assets/fili-helados.webp",
+"set": "/assets/fili-helados-600.webp 600w, /assets/fili-helados-900.webp 900w, /assets/fili-helados.webp 1200w"
+},
+{
+"key": "web-p28",
+"p": "p28",
+"name": "Achilata Salta",
+"cat": "Helado tucumano · Salta",
+"cover": "/assets/achilata-salta.webp",
+"set": "/assets/achilata-salta-600.webp 600w, /assets/achilata-salta-900.webp 900w, /assets/achilata-salta.webp 1200w"
+},
+{
+"key": "web-p29",
+"p": "p29",
+"name": "Il Cavallino",
+"cat": "Fábrica de helado · Salta",
+"cover": "/assets/il-cavallino.webp",
+"set": "/assets/il-cavallino-600.webp 600w, /assets/il-cavallino-900.webp 900w, /assets/il-cavallino.webp 1200w"
+},
+{
+"key": "web-p30",
+"p": "p30",
+"name": "Rosmari Helados",
+"cat": "Heladería y café · Salta",
+"cover": "/assets/rosmari.webp",
+"set": "/assets/rosmari-600.webp 600w, /assets/rosmari-900.webp 900w, /assets/rosmari.webp 1200w"
+},
+{
+"key": "web-p31",
+"p": "p31",
+"name": "El chico de los menús",
+"cat": "Menús universitarios · Lima, Perú",
+"cover": "/assets/chico-menus.webp",
+"set": "/assets/chico-menus-600.webp 600w, /assets/chico-menus-900.webp 900w, /assets/chico-menus.webp 1200w"
+},
+{
+"key": "web-p26",
+"p": "p26",
+"name": "Leo Messi",
+"cat": "Sitio homenaje · proyecto propio",
+"cover": "/assets/messi.webp",
+"set": "/assets/messi-600.webp 600w, /assets/messi-900.webp 900w, /assets/messi.webp 1200w"
+},
+{
+"key": "web-p9",
+"p": "p9",
+"name": "Daniel Villa Real Estate",
+"cat": "Inmobiliaria · Salta",
+"cover": "/assets/danielvilla-v3.webp",
+"set": "/assets/danielvilla-v3-600.webp 600w, /assets/danielvilla-v3-900.webp 900w, /assets/danielvilla-v3.webp 1200w"
+},
+{
+"key": "web-p20",
+"p": "p20",
+"name": "Vero Saguier",
+"cat": "Paisajismo · Salta y Buenos Aires",
+"cover": "/assets/verosaguier-v2.webp",
+"set": "/assets/verosaguier-v2-600.webp 600w, /assets/verosaguier-v2-900.webp 900w, /assets/verosaguier-v2.webp 1200w"
+},
+{
+"key": "web-p18",
+"p": "p18",
+"name": "JMS Constructora",
+"cat": "Desarrolladora · La Plata",
+"cover": "/assets/jms-v2.webp",
+"set": "/assets/jms-v2-600.webp 600w, /assets/jms-v2-900.webp 900w, /assets/jms-v2.webp 1200w"
+},
+{
+"key": "web-p25",
+"p": "p25",
+"name": "Nostra Construcción",
+"cat": "Desarrolladora · Villa María, Córdoba",
+"cover": "/assets/nostra-v2.webp",
+"set": "/assets/nostra-v2-600.webp 600w, /assets/nostra-v2-900.webp 900w, /assets/nostra-v2.webp 1200w"
+},
+{
+"key": "web-p10",
+"p": "p10",
+"name": "Total Gym Salta",
+"cat": "Gimnasio y pilates · Salta",
+"cover": "/assets/totalgym-v3.webp",
+"set": "/assets/totalgym-v3-600.webp 600w, /assets/totalgym-v3-900.webp 900w, /assets/totalgym-v3.webp 1200w"
+},
+{
+"key": "web-p2",
+"p": "p2",
+"name": "Frigorífico Brunetti",
+"cat": "Frigorífico · Salta y Jujuy",
+"cover": "/assets/brunetti-v5.webp",
+"set": "/assets/brunetti-v5-600.webp 600w, /assets/brunetti-v5-900.webp 900w, /assets/brunetti-v5.webp 1200w"
+},
+{
+"key": "web-p3",
+"p": "p3",
+"name": "Doña Salta",
+"cat": "Bodegón salteño · Salta capital",
+"cover": "/assets/donasalta-v3.webp",
+"set": "/assets/donasalta-v3-600.webp 600w, /assets/donasalta-v3-900.webp 900w, /assets/donasalta-v3.webp 1200w"
+},
+{
+"key": "web-p17",
+"p": "p17",
+"name": "Todo Áridos Salta",
+"cat": "Piscinas y movimiento de suelos · Salta",
+"cover": "/assets/todoaridos-v2.webp",
+"set": "/assets/todoaridos-v2-600.webp 600w, /assets/todoaridos-v2-900.webp 900w, /assets/todoaridos-v2.webp 1200w"
+},
+{
+"key": "web-p4",
+"p": "p4",
+"name": "Espacio Zur",
+"cat": "Diseño Web · Salta",
+"cover": "/assets/zur-v2.webp",
+"set": "/assets/zur-v2-600.webp 600w, /assets/zur-v2-900.webp 900w, /assets/zur-v2.webp 1200w"
+},
+{
+"key": "web-p5",
+"p": "p5",
+"name": "Jockey Club Salta",
+"cat": "Diseño Web · Salta",
+"cover": "/assets/jockey-v2.webp",
+"set": "/assets/jockey-v2-600.webp 600w, /assets/jockey-v2-900.webp 900w, /assets/jockey-v2.webp 1200w"
+},
+{
+"key": "web-p21",
+"p": "p21",
+"name": "Van Strate Cortese",
+"cat": "Estudio de arquitectura · Santa Fe",
+"cover": "/assets/vanstrate.webp",
+"set": "/assets/vanstrate-600.webp 600w, /assets/vanstrate-900.webp 900w, /assets/vanstrate.webp 1200w"
+}
+]

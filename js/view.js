@@ -20,39 +20,16 @@
   const root = document.documentElement;
 
   /* ---------- proyectos del visor ---------- */
-  const C = '/assets/branding/casos/';
-  const bc = (n, w, h, big = true) => ({ src: `${C}${n}-1400.webp`, set: `${C}${n}-800.webp 800w, ${C}${n}-1400.webp 1400w${big ? `, ${C}${n}-2000.webp 2000w` : ''}`, w, h });
-  const im = (src, w, h) => ({ src, w, h });
-  const vid = (src, poster, w, h) => ({ video: src, poster, w, h });
-  const long = (src, w, h) => ({ src, w, h, long: true });
-  const A = '/assets/redes/achilata/', B = '/assets/redes/bancala/', M = '/assets/branding/maria-martin/', VD = '/assets/video/';
-  const PROJECTS = {
-    'la-vaca': { name: 'La Vaca', cat: 'Branding', href: '/branding/la-vaca', items: [
-      bc('lv-afiche', 1400, 1750), bc('lv-bolsa', 1400, 1713), bc('lv-papas', 1400, 1703), vid(C + 'lv-logo-anim.mp4', C + 'lv-logo-anim-poster.webp', 576, 720),
-      bc('lv-gorra', 1400, 2210), bc('lv-envoltorio', 1400, 1750), bc('lv-menu', 1400, 1834), bc('lv-papel', 1400, 1750), bc('lv-cartel', 1400, 2101), bc('lv-web', 1400, 1778)] },
-    'yerba-mix': { name: 'Yerba Mix', cat: 'Branding', href: '/branding/yerba-mix', items: [
-      bc('ym-paquete', 1400, 1760), bc('ym-afiche', 1400, 1720), bc('ym-picnic', 1400, 1750), vid(C + 'ym-logo-anim.mp4', C + 'ym-logo-anim-poster.webp', 480, 592),
-      bc('ym-gorra', 1400, 1723), bc('ym-retrato', 1400, 1716), bc('ym-iconos', 1400, 1716), bc('ym-industria', 1400, 1720), bc('ym-calmate', 1400, 1716, false)] },
-    'maria-martin': { name: 'María Martin', cat: 'Branding', href: '/branding/maria-martin', items: [
-      im(M + 'portada-45.webp', 1024, 1280), im(M + 'tarjetas.webp', 955, 675), im(M + 'papeleria.webp', 1087, 769), im(M + 'taza.webp', 1036, 732),
-      im(M + 'tote.webp', 1081, 765), im(M + 'maniqui.webp', 536, 783), im(M + 'bolsa.webp', 1080, 1080), im(M + 'cuaderno.webp', 1252, 887), im(M + 'carta.webp', 774, 546)] },
-    'achilata': { name: 'Achilata Salta', cat: 'Redes sociales', href: '/redes-sociales/achilata', items: [
-      ...['p01', 'p02', 'p03'].map(p => im(`${A}${p}-1.webp`, 864, 1080)), vid(A + 'p04.mp4', A + 'p04-poster.webp', 608, 1080),
-      ...['p05', 'p06', 'p08'].map(p => im(`${A}${p}-1.webp`, 864, 1080)), vid(A + 'p07.mp4', A + 'p07-poster.webp', 608, 1080),
-      ...['p09', 'p10', 'p12', 'p13'].map(p => im(`${A}${p}-1.webp`, 864, 1080))] },
-    'bancala': { name: 'Bancala', cat: 'Redes sociales', href: '/redes-sociales/bancala', items: [
-      ...['b01', 'b02', 'b04'].map(p => im(`${B}${p}-1.webp`, 864, 1080)), im(B + 'x-stand.webp', 1600, 1131),
-      ...['b05', 'b06', 'b07'].map(p => im(`${B}${p}-1.webp`, 864, 1080)), vid(B + 'b03.mp4', B + 'b03-poster.webp', 864, 1080),
-      im(B + 'x-mesa.webp', 1200, 1600), im(B + 'x-afiche.webp', 864, 1222), im(B + 'x-placa.webp', 1200, 1600),
-      ...['b08', 'b09'].map(p => im(`${B}${p}-1.webp`, 864, 1080))] },
-    'hierronort': { name: 'Hierronort', cat: 'Diseño web', href: '/proyectos', items: [long('/assets/hierronort-fullpage.webp', 1440, 6429)] },
-    'mundo-verde': { name: 'Mundo Verde', cat: 'Diseño web', href: '/proyectos', items: [long('/assets/mundoverde-fullpage.webp', 1440, 7148)] },
-    'video': { name: 'Edición de video', cat: 'Motion y video lyrics', href: '/edicion-de-video/proyectos', items: [
-      vid(VD + 'fuego.mp4', VD + 'fuego-poster-v2.webp', 1280, 720), vid(VD + 'spotify.mp4', VD + 'spotify-poster-v2.webp', 720, 1280),
-      vid(VD + 'nexo.mp4', VD + 'nexo-poster-v2.webp', 720, 1280), vid(VD + 'pedidosya.mp4', VD + 'pedidosya-poster-v2.webp', 720, 1280),
-      vid(VD + 'iphone.mp4', VD + 'iphone-poster-v2.webp', 1280, 720), vid(VD + 'arruinarse.mp4', VD + 'arruinarse-poster-v2.webp', 1280, 720)] },
+  // los escribe proyectos.py (una sola lista para grillas, casos y visor)
+  const PROJECTS = /*DATA:START*/{"la-vaca":{"name":"La Vaca","cat":"Gastronomía","group":"branding","items":[{"src":"/assets/branding/casos/lv-afiche-1400.webp","w":1400,"h":1750,"set":"/assets/branding/casos/lv-afiche-800.webp 800w, /assets/branding/casos/lv-afiche-1400.webp 1400w, /assets/branding/casos/lv-afiche-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-bolsa-1400.webp","w":1400,"h":1713,"set":"/assets/branding/casos/lv-bolsa-800.webp 800w, /assets/branding/casos/lv-bolsa-1400.webp 1400w, /assets/branding/casos/lv-bolsa-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-papas-1400.webp","w":1400,"h":1703,"set":"/assets/branding/casos/lv-papas-800.webp 800w, /assets/branding/casos/lv-papas-1400.webp 1400w, /assets/branding/casos/lv-papas-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-gorra-1400.webp","w":1400,"h":2210,"set":"/assets/branding/casos/lv-gorra-800.webp 800w, /assets/branding/casos/lv-gorra-1400.webp 1400w, /assets/branding/casos/lv-gorra-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-envoltorio-1400.webp","w":1400,"h":1750,"set":"/assets/branding/casos/lv-envoltorio-800.webp 800w, /assets/branding/casos/lv-envoltorio-1400.webp 1400w, /assets/branding/casos/lv-envoltorio-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-menu-1400.webp","w":1400,"h":1834,"set":"/assets/branding/casos/lv-menu-800.webp 800w, /assets/branding/casos/lv-menu-1400.webp 1400w, /assets/branding/casos/lv-menu-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-cartel-1400.webp","w":1400,"h":2101,"set":"/assets/branding/casos/lv-cartel-800.webp 800w, /assets/branding/casos/lv-cartel-1400.webp 1400w, /assets/branding/casos/lv-cartel-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-papel-1400.webp","w":1400,"h":1750,"set":"/assets/branding/casos/lv-papel-800.webp 800w, /assets/branding/casos/lv-papel-1400.webp 1400w, /assets/branding/casos/lv-papel-2000.webp 2000w"},{"src":"/assets/branding/casos/lv-web-1400.webp","w":1400,"h":1778,"set":"/assets/branding/casos/lv-web-800.webp 800w, /assets/branding/casos/lv-web-1400.webp 1400w, /assets/branding/casos/lv-web-2000.webp 2000w"}],"href":"/branding/la-vaca","hrefLabel":"Ver el caso completo"},"yerba-mix":{"name":"Yerba Mix","cat":"Yerba funcional","group":"branding","items":[{"src":"/assets/branding/casos/ym-paquete-1400.webp","w":1400,"h":1760,"set":"/assets/branding/casos/ym-paquete-800.webp 800w, /assets/branding/casos/ym-paquete-1400.webp 1400w, /assets/branding/casos/ym-paquete-2000.webp 2000w"},{"src":"/assets/branding/casos/ym-picnic-1400.webp","w":1400,"h":1750,"set":"/assets/branding/casos/ym-picnic-800.webp 800w, /assets/branding/casos/ym-picnic-1400.webp 1400w, /assets/branding/casos/ym-picnic-2000.webp 2000w"},{"src":"/assets/branding/casos/ym-afiche-1400.webp","w":1400,"h":1720,"set":"/assets/branding/casos/ym-afiche-800.webp 800w, /assets/branding/casos/ym-afiche-1400.webp 1400w, /assets/branding/casos/ym-afiche-2000.webp 2000w"},{"src":"/assets/branding/casos/ym-retrato-1400.webp","w":1400,"h":1716,"set":"/assets/branding/casos/ym-retrato-800.webp 800w, /assets/branding/casos/ym-retrato-1400.webp 1400w, /assets/branding/casos/ym-retrato-2000.webp 2000w"},{"src":"/assets/branding/casos/ym-gorra-1400.webp","w":1400,"h":1723,"set":"/assets/branding/casos/ym-gorra-800.webp 800w, /assets/branding/casos/ym-gorra-1400.webp 1400w, /assets/branding/casos/ym-gorra-2000.webp 2000w"},{"src":"/assets/branding/casos/ym-calmate-1400.webp","w":1400,"h":1716,"set":"/assets/branding/casos/ym-calmate-800.webp 800w, /assets/branding/casos/ym-calmate-1400.webp 1400w"}],"href":"/branding/yerba-mix","hrefLabel":"Ver el caso completo"},"maria-martin":{"name":"María Martin","cat":"Marketing digital","group":"branding","items":[{"src":"/assets/branding/maria-martin/tarjetas.webp","w":955,"h":675},{"src":"/assets/branding/maria-martin/papeleria.webp","w":1087,"h":769},{"src":"/assets/branding/maria-martin/taza.webp","w":1036,"h":732},{"src":"/assets/branding/maria-martin/tote.webp","w":1081,"h":765},{"src":"/assets/branding/maria-martin/cuaderno.webp","w":1252,"h":887},{"src":"/assets/branding/maria-martin/bolsa.webp","w":1080,"h":1080},{"src":"/assets/branding/maria-martin/maniqui.webp","w":536,"h":783},{"src":"/assets/branding/maria-martin/carta.webp","w":774,"h":546}],"href":"/branding/maria-martin","hrefLabel":"Ver el caso completo"},"achilata":{"name":"Achilata Salta","cat":"Helado tucumano","group":"redes","items":[{"src":"/assets/redes/achilata/p01-1.webp","w":864,"h":1080},{"src":"/assets/redes/achilata/p02-1.webp","w":864,"h":1080},{"src":"/assets/redes/achilata/p03-1.webp","w":864,"h":1080},{"video":"/assets/redes/achilata/p04.mp4","poster":"/assets/redes/achilata/p04-poster.webp","w":608,"h":1080},{"src":"/assets/redes/achilata/p05-1.webp","w":864,"h":1080},{"src":"/assets/redes/achilata/p06-1.webp","w":864,"h":1080},{"src":"/assets/redes/achilata/p08-1.webp","w":864,"h":1080},{"video":"/assets/redes/achilata/p07.mp4","poster":"/assets/redes/achilata/p07-poster.webp","w":608,"h":1080},{"src":"/assets/redes/achilata/p09-1.webp","w":864,"h":1080},{"src":"/assets/redes/achilata/p10-1.webp","w":864,"h":1080},{"src":"/assets/redes/achilata/p12-1.webp","w":864,"h":1080},{"src":"/assets/redes/achilata/p13-1.webp","w":864,"h":1080}],"href":"/redes-sociales/achilata","hrefLabel":"Ver el caso completo"},"bancala":{"name":"Bancala","cat":"Campaña UCASAL Sustentable","group":"redes","items":[{"src":"/assets/redes/bancala/b01-1.webp","w":864,"h":1080},{"src":"/assets/redes/bancala/b02-1.webp","w":864,"h":1080},{"src":"/assets/redes/bancala/b04-1.webp","w":864,"h":1080},{"src":"/assets/redes/bancala/x-stand.webp","w":1600,"h":1131},{"src":"/assets/redes/bancala/b05-1.webp","w":864,"h":1080},{"src":"/assets/redes/bancala/b06-1.webp","w":864,"h":1080},{"src":"/assets/redes/bancala/b07-1.webp","w":864,"h":1080},{"video":"/assets/redes/bancala/b03.mp4","poster":"/assets/redes/bancala/b03-poster.webp","w":864,"h":1080},{"src":"/assets/redes/bancala/x-mesa.webp","w":1200,"h":1600},{"src":"/assets/redes/bancala/x-afiche.webp","w":864,"h":1222},{"src":"/assets/redes/bancala/x-placa.webp","w":1200,"h":1600},{"src":"/assets/redes/bancala/b08-1.webp","w":864,"h":1080},{"src":"/assets/redes/bancala/b09-1.webp","w":864,"h":1080}],"href":"/redes-sociales/bancala","hrefLabel":"Ver el caso completo"},"web-p15":{"name":"Hierronort","cat":"Distribuidora de hierro · Salta","group":"web","items":[{"src":"/assets/hierronort-fullpage.webp","w":1440,"h":6429,"long":true}],"href":"https://hierronort.vercel.app","hrefLabel":"Visitar el sitio"},"web-p22":{"name":"PReMeVetNOA","cat":"Policlínico veterinario · Salta","group":"web","items":[{"src":"/assets/premevet-fullpage.webp","w":1440,"h":7636,"long":true}],"href":"https://premevetnoa.vercel.app","hrefLabel":"Visitar el sitio"},"web-p16":{"name":"Paravicini Arquitectura","cat":"Estudio de arquitectura · Salta","group":"web","items":[{"src":"/assets/paravicini-fullpage-v3.webp","w":2880,"h":14966,"long":true}],"href":"https://paraviciniarquitectura.vercel.app","hrefLabel":"Visitar el sitio"},"web-p23":{"name":"Mundo Verde","cat":"Paisajismo · Salta y Jujuy","group":"web","items":[{"src":"/assets/mundoverde-fullpage.webp","w":1440,"h":7148,"long":true}],"href":"https://mundo-verde-three.vercel.app","hrefLabel":"Visitar el sitio"},"web-p1":{"name":"La Vaca","cat":"Bar de barrio · Grand Bourg, Salta","group":"web","items":[{"src":"/assets/lavaca-fullpage-v5.webp","w":1920,"h":6453,"long":true}],"href":"https://la-vaca-web.vercel.app","hrefLabel":"Visitar el sitio"},"web-p6":{"name":"IPV","cat":"Diseño Web · Salta","group":"web","items":[{"src":"/assets/ipv-fullpage-v2.webp","w":2880,"h":8038,"long":true}],"href":"https://ipv-salta.vercel.app","hrefLabel":"Visitar el sitio"},"web-p27":{"name":"Fili Helados","cat":"Heladería artesanal · Salta","group":"web","items":[{"src":"/assets/fili-helados-fullpage.webp","w":1440,"h":14396,"long":true}],"href":"https://fili-helados.vercel.app","hrefLabel":"Visitar el sitio"},"web-p28":{"name":"Achilata Salta","cat":"Helado tucumano · Salta","group":"web","items":[{"src":"/assets/achilata-salta-fullpage.webp","w":1440,"h":8943,"long":true}],"href":"https://achilata-salta.vercel.app","hrefLabel":"Visitar el sitio"},"web-p29":{"name":"Il Cavallino","cat":"Fábrica de helado · Salta","group":"web","items":[{"src":"/assets/il-cavallino-fullpage.webp","w":1440,"h":11656,"long":true}],"href":"https://il-cavallino.vercel.app","hrefLabel":"Visitar el sitio"},"web-p30":{"name":"Rosmari Helados","cat":"Heladería y café · Salta","group":"web","items":[{"src":"/assets/rosmari-fullpage.webp","w":1440,"h":10004,"long":true}],"href":"https://rosmari-helados.vercel.app","hrefLabel":"Visitar el sitio"},"web-p31":{"name":"El chico de los menús","cat":"Menús universitarios · Lima, Perú","group":"web","items":[{"src":"/assets/chico-menus-fullpage.webp","w":1440,"h":8416,"long":true}],"href":"https://el-chico-de-los-menus.vercel.app","hrefLabel":"Visitar el sitio"},"web-p26":{"name":"Leo Messi","cat":"Sitio homenaje · proyecto propio","group":"web","items":[{"src":"/assets/messi-fullpage.webp","w":2880,"h":11466,"long":true},{"src":"/assets/messi-fullpage2.webp","w":2880,"h":11466,"long":true},{"src":"/assets/messi-fullpage3.webp","w":2880,"h":11464,"long":true}],"href":"https://messiweb.vercel.app","hrefLabel":"Visitar el sitio"},"web-p9":{"name":"Daniel Villa Real Estate","cat":"Inmobiliaria · Salta","group":"web","items":[{"src":"/assets/danielvilla-fullpage-v3.webp","w":1920,"h":7066,"long":true}],"href":"https://danielvilla.vercel.app","hrefLabel":"Visitar el sitio"},"web-p20":{"name":"Vero Saguier","cat":"Paisajismo · Salta y Buenos Aires","group":"web","items":[{"src":"/assets/verosaguier-fullpage-v2.webp","w":2880,"h":8352,"long":true},{"src":"/assets/verosaguier-fullpage2-v2.webp","w":2880,"h":8352,"long":true}],"href":"https://vero-saguier.vercel.app","hrefLabel":"Visitar el sitio"},"web-p18":{"name":"JMS Constructora","cat":"Desarrolladora · La Plata","group":"web","items":[{"src":"/assets/jms-fullpage-v2.webp","w":1440,"h":9009,"long":true}],"href":"https://jms-constructora.vercel.app","hrefLabel":"Visitar el sitio"},"web-p25":{"name":"Nostra Construcción","cat":"Desarrolladora · Villa María, Córdoba","group":"web","items":[{"src":"/assets/nostra-fullpage-v2.webp","w":1440,"h":6575,"long":true}],"href":"https://nostra-construccion.vercel.app","hrefLabel":"Visitar el sitio"},"web-p10":{"name":"Total Gym Salta","cat":"Gimnasio y pilates · Salta","group":"web","items":[{"src":"/assets/totalgym-fullpage-v3.webp","w":1440,"h":8913,"long":true}],"href":"https://totalgymsalta.vercel.app","hrefLabel":"Visitar el sitio"},"web-p2":{"name":"Frigorífico Brunetti","cat":"Frigorífico · Salta y Jujuy","group":"web","items":[{"src":"/assets/brunetti-fullpage-v4.webp","w":1920,"h":10801,"long":true}],"href":"https://brunetti-jade.vercel.app","hrefLabel":"Visitar el sitio"},"web-p3":{"name":"Doña Salta","cat":"Bodegón salteño · Salta capital","group":"web","items":[{"src":"/assets/donasalta-fullpage-v3.webp","w":2880,"h":14826,"long":true}],"href":"https://dona-salta-landing.vercel.app","hrefLabel":"Visitar el sitio"},"web-p17":{"name":"Todo Áridos Salta","cat":"Piscinas y movimiento de suelos · Salta","group":"web","items":[{"src":"/assets/todoaridos-fullpage-v2.webp","w":2880,"h":8842,"long":true}],"href":"https://todosaridosalta.vercel.app","hrefLabel":"Visitar el sitio"},"web-p4":{"name":"Espacio Zur","cat":"Diseño Web · Salta","group":"web","items":[{"src":"/assets/zur-fullpage-v2.webp","w":2880,"h":12274,"long":true}],"href":"https://espacio-zur.vercel.app","hrefLabel":"Visitar el sitio"},"web-p5":{"name":"Jockey Club Salta","cat":"Diseño Web · Salta","group":"web","items":[{"src":"/assets/jockey-fullpage-v2.webp","w":2880,"h":9259,"long":true},{"src":"/assets/jockey-fullpage2-v2.webp","w":2880,"h":9259,"long":true}],"href":"https://jockeyclubsalta.vercel.app","hrefLabel":"Visitar el sitio"},"web-p21":{"name":"Van Strate Cortese","cat":"Estudio de arquitectura · Santa Fe","group":"web","items":[{"src":"/assets/vanstrate-fullpage.webp","w":2880,"h":10750,"long":true}],"href":"https://van-strate-cortese.vercel.app","hrefLabel":"Visitar el sitio"},"vid-fuego":{"name":"Fuego","cat":"SIZE ft. 2Kan y Lizard","group":"video","items":[{"video":"/assets/video/fuego.mp4","poster":"/assets/video/fuego-poster-v2.webp","w":1280,"h":720}],"solo":true},"vid-arruinarse":{"name":"Arruinarse","cat":"Tan Biónica","group":"video","items":[{"video":"/assets/video/arruinarse.mp4","poster":"/assets/video/arruinarse-poster-v2.webp","w":1280,"h":720}],"solo":true},"vid-tuchat":{"name":"TUCHAT","cat":"Quevedo","group":"video","items":[{"video":"/assets/video/tuchat.mp4","poster":"/assets/video/tuchat-poster-v2.webp","w":720,"h":1280}],"solo":true},"vid-els":{"name":"El S","cat":"SIZE","group":"video","items":[{"video":"/assets/video/els.mp4","poster":"/assets/video/els-poster-v2.webp","w":1280,"h":720}],"solo":true},"vid-spotify":{"name":"Spotify × Tan Biónica","cat":"Spotify","group":"video","items":[{"video":"/assets/video/spotify.mp4","poster":"/assets/video/spotify-poster-v2.webp","w":720,"h":1280}],"solo":true},"vid-pedidosya":{"name":"PedidosYa","cat":"PedidosYa","group":"video","items":[{"video":"/assets/video/pedidosya.mp4","poster":"/assets/video/pedidosya-poster-v2.webp","w":720,"h":1280}],"solo":true},"vid-iphone":{"name":"iPhone 17","cat":"Amazon","group":"video","items":[{"video":"/assets/video/iphone.mp4","poster":"/assets/video/iphone-poster-v2.webp","w":1280,"h":720}],"solo":true},"vid-nexo":{"name":"La IA no te conoce","cat":"NEXO Club","group":"video","items":[{"video":"/assets/video/nexo.mp4","poster":"/assets/video/nexo-poster-v2.webp","w":720,"h":1280}],"solo":true},"vid-semix-chips":{"name":"Chips","cat":"Semix","group":"video","items":[{"video":"/assets/video/semix-chips.mp4","poster":"/assets/video/semix-chips-poster-v2.webp","w":720,"h":1280}],"solo":true},"vid-semix-papas":{"name":"Papas","cat":"Semix","group":"video","items":[{"video":"/assets/video/semix-papas.mp4","poster":"/assets/video/semix-papas-poster-v2.webp","w":720,"h":1280}],"solo":true},"vid-semix-navidad":{"name":"Navidad","cat":"Semix","group":"video","items":[{"video":"/assets/video/semix-navidad.mp4","poster":"/assets/video/semix-navidad-poster-v2.webp","w":720,"h":1280}],"solo":true},"hierronort":{"name":"Hierronort","cat":"Distribuidora de hierro · Salta","group":"web","items":[{"src":"/assets/hierronort-fullpage.webp","w":1440,"h":6429,"long":true}],"href":"https://hierronort.vercel.app","hrefLabel":"Visitar el sitio"},"mundo-verde":{"name":"Mundo Verde","cat":"Paisajismo · Salta y Jujuy","group":"web","items":[{"src":"/assets/mundoverde-fullpage.webp","w":1440,"h":7148,"long":true}],"href":"https://mundo-verde-three.vercel.app","hrefLabel":"Visitar el sitio"},"video":{"name":"Fuego","cat":"SIZE ft. 2Kan y Lizard","group":"video","items":[{"video":"/assets/video/fuego.mp4","poster":"/assets/video/fuego-poster-v2.webp","w":1280,"h":720}],"solo":true}}/*DATA:END*/;
+  // claves cortas de la portada que apuntan a otro proyecto: no cuentan para «siguiente»
+  const ALIAS = ['hierronort', 'mundo-verde', 'video'];
+  const nextOf = key => {
+    const g = PROJECTS[key].group;
+    const keys = Object.keys(PROJECTS).filter(k => !ALIAS.includes(k) && PROJECTS[k].group === g);
+    const real = ALIAS.includes(key) ? keys.find(k => PROJECTS[k] === PROJECTS[key]) : key;
+    return keys[(keys.indexOf(real) + 1) % keys.length];
   };
-  const ORDER = Object.keys(PROJECTS);
 
   /* ---------- cursor ---------- */
   let cur = null;
@@ -140,7 +117,16 @@
     const body = $('.lview__body', lv);
     body.textContent = '';
     $('.lview__name', lv).innerHTML = `${p.name} <small>${p.cat}</small>`;
-    rows(p.items, innerWidth - 16).forEach(r => {
+    if (p.solo) {
+      // un video solo: centrado y a la altura de la pantalla, en su formato
+      const it = p.items[0];
+      const wrap = document.createElement('div');
+      wrap.className = 'lview__solo';
+      const el = media(it);
+      el.style.setProperty('--ar', (it.w / it.h).toFixed(4));
+      wrap.appendChild(el);
+      body.appendChild(wrap);
+    } else rows(p.items, innerWidth - 16).forEach(r => {
       if (r.length === 1 && r[0].long) { body.appendChild(media(r[0])); return; }
       const row = document.createElement('div');
       row.className = 'lview__row';
@@ -151,10 +137,11 @@
       });
       body.appendChild(row);
     });
-    const next = ORDER[(ORDER.indexOf(key) + 1) % ORDER.length];
+    const next = nextOf(key);
     const end = $('.lview__end', lv);
-    end.innerHTML = `<a class="lview__link" href="${p.href}"><small>Ver el caso completo</small><span>${p.name}</span></a>
-      <a class="lview__link" href="#" data-next="${next}"><small>Siguiente proyecto</small><span>${PROJECTS[next].name}</span></a>`;
+    const out = p.href ? `<a class="lview__link" href="${p.href}"${/^https?:/.test(p.href) ? ' target="_blank" rel="noopener"' : ''}><small>${p.hrefLabel}</small><span>${p.name}</span></a>` : '';
+    end.classList.toggle('is-one', !out);
+    end.innerHTML = `${out}<a class="lview__link" href="#" data-next="${next}"><small>Siguiente proyecto</small><span>${PROJECTS[next].name}</span></a>`;
     $('[data-next]', end).addEventListener('click', e => { e.preventDefault(); lv.scrollTo(0, 0); lvKey = next; render(next); history.replaceState({ lv: next }, ''); });
     // cada fila entra al aparecer; los videos corren mudos solo a la vista
     if (io) io.disconnect();
@@ -162,7 +149,7 @@
       if (e.isIntersecting) e.target.classList.add('in');
       $$('video', e.target).forEach(v => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
     }), { root: lv, rootMargin: '0px 0px -6% 0px', threshold: .01 });
-    $$('.lview__row, .lview__long', body).forEach(el => io.observe(el));
+    $$('.lview__row, .lview__long, .lview__solo', body).forEach(el => io.observe(el));
     $$('.lview__fig:not(.lview__fig--video) img', body).forEach((img, i, all) => {
       img.parentElement.addEventListener('click', () => lightbox(all.map(x => x.currentSrc || x.src), i));
     });
@@ -220,11 +207,16 @@
   // las tiras de proyectos de cada camino también abren el visor
   const HREF = { '/branding/la-vaca': 'la-vaca', '/branding/yerba-mix': 'yerba-mix', '/branding/maria-martin': 'maria-martin',
     '/redes-sociales/achilata': 'achilata', '/redes-sociales/bancala': 'bancala' };
-  $$('.strip__it a, a.card').forEach(a => { const k = HREF[a.getAttribute('href')]; if (k && !a.dataset.view) { a.dataset.view = k; a.setAttribute('data-cur', ''); } });
+  const keyOf = href => { const m = /^\/proyectos#(p\d+)$/.exec(href || ''); return m ? 'web-' + m[1] : HREF[href]; };
+  $$('.strip__it a, a.card').forEach(a => { const k = keyOf(a.getAttribute('href')); if (k && PROJECTS[k] && !a.dataset.view) { a.dataset.view = k; a.setAttribute('data-cur', ''); } });
   $$('[data-view]').forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
     if (open(a.dataset.view, $('.pgal__media', a) || a)) e.preventDefault();
   }));
+
+  // un link viejo a /proyectos#pN abre ese sitio directo
+  const hk = /^#(p\d+)$/.exec(location.hash);
+  if (hk && PROJECTS['web-' + hk[1]] && $(`[data-view="web-${hk[1]}"]`)) setTimeout(() => open('web-' + hk[1], $(`[data-view="web-${hk[1]}"] .pgal__media`)), 300);
 
   /* ---------- una imagen a pantalla completa ---------- */
   let lb = null, lbList = [], lbI = 0, lbOwn = false;
@@ -315,6 +307,16 @@
     }
     if (lv && !lv.hidden && e.key === 'Escape') history.state && history.state.lv ? history.back() : close();
   });
+
+  // casos de branding: cada fila entra al aparecer (se observa la fila, no algo recortado)
+  const gx = $$('.gx__row:not(:first-child)');
+  if (gx.length) {
+    if (!('IntersectionObserver' in window) || reduce) gx.forEach(r => r.classList.add('in'));
+    else {
+      const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
+      gx.forEach(r => ob.observe(r));
+    }
+  }
 
   window.__lcsView = { open, lightbox };
 })();
