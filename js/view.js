@@ -76,6 +76,15 @@
     }
   }
 
+  /* ---------- proyectos que pasan solos ---------- */
+  $$('[data-mq] .mq__track').forEach(tr => {
+    [...tr.children].forEach(it => { const c = it.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; tr.appendChild(c); });
+    if (reduce) return;
+    // velocidad pareja en todas las filas: unos 45 px por segundo
+    const go = () => { tr.style.setProperty('--d', (tr.scrollWidth / 2 / 45).toFixed(1) + 's'); tr.classList.add('is-run'); };
+    go(); addEventListener('resize', go);
+  });
+
   /* ---------- visor a pantalla completa ---------- */
   let lv = null, lvKey = null, lvFrom = null, io = null;
   function rows(items, width) {

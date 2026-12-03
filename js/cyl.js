@@ -30,14 +30,14 @@
   const V = ['arruinarse', 'els', 'fuego', 'fuego-reel', 'iphone', 'nexo', 'pedidosya', 'semix-chips', 'semix-navidad', 'semix-papas', 'spotify', 'tuchat'].map(n => 'vid-' + n);
   const W = ['hierronort', 'premevet', 'paravicini', 'mundoverde', 'lavaca', 'ipv', 'fili-helados', 'il-cavallino', 'rosmari', 'achilata-salta', 'jockey', 'totalgym'].map(n => 'web-' + n);
   const LV = ['afiche', 'gorra', 'papas', 'menu', 'cartel', 'bolsa', 'envoltorio', 'web', 'papel'].map(n => 'lv-' + n);
-  const YM = ['paquete', 'afiche', 'picnic', 'gorra', 'retrato', 'iconos', 'calmate', 'industria'].map(n => 'ym-' + n);
+  const YM = ['paquete', 'afiche', 'picnic', 'gorra', 'retrato', 'calmate'].map(n => 'ym-' + n);
   const MM = ['portada', 'tote', 'cuaderno'].map(n => 'mm-' + n);
   const AC = ['p01', 'p02', 'p03', 'p06', 'p09', 'p12', 'p13'].map(n => 'ach-' + n);
   const BA = ['b01', 'b02', 'b04', 'b06', 'b08'].map(n => 'ban-' + n);
   // mezcla en peine: una de cada lista por turno, así nunca quedan dos parecidas juntas
   const comb = (...lists) => { const out = []; const n = Math.max(...lists.map(l => l.length)); for (let i = 0; i < n; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); }); return out; };
   const SETS = {
-    home: comb(LV.slice(0, 6), AC.slice(0, 5), W.slice(0, 6), YM.slice(0, 6), V.slice(0, 6), [...MM, ...BA.slice(0, 3)]),
+    home: comb(LV, W.slice(0, 7), YM, V.slice(0, 6), AC.slice(0, 4), MM),
     branding: comb(LV, YM, MM),
     web: comb(W.slice(0, 6), W.slice(6)),
     redes: comb(AC, BA),
@@ -45,48 +45,49 @@
   };
   const list = SETS[hero.dataset.cyl] || SETS.home;
 
-  /* ---------- geometría ---------- */
+  /* ---------- geometría: un espiral ----------
+     Las piezas suben en hélice por dentro del cilindro: cada una un poco
+     más arriba que la anterior, así las vueltas quedan escalonadas y no
+     en anillos sueltos. Tarjetas grandes, como en una vitrina que gira. */
   let cards = [], R = 900, gap = 300, rings = 4;
   function build() {
     const vw = innerWidth, vh = Math.max(innerHeight, 560), mob = vw < 700;
-    const cw = mob ? Math.max(118, vw * .34) : Math.min(260, Math.max(150, vw * .16));
-    R = mob ? Math.max(340, vw * 1.02) : Math.max(cw * 3.4, vw * .62);
-    const P = R * 1.06;
-    scene.style.setProperty('--cyl-p', P.toFixed(0) + 'px');
-    gap = cw * 1.25 * 1.42;
-    rings = Math.max(4, Math.ceil(vh / (gap * .55)) + 1);
-    const n = Math.max(7, Math.round((2 * Math.PI * R) / (cw * (mob ? 1.9 : 2.45))));
+    const cw = mob ? Math.max(150, vw * .44) : Math.min(330, Math.max(200, vw * .2));
+    const ch = cw * 1.25;
+    R = mob ? Math.max(380, vw * 1.12) : Math.max(cw * 3.1, vw * .6);
+    scene.style.setProperty('--cyl-p', (R * 1.06).toFixed(0) + 'px');
+    const n = Math.max(7, Math.round((2 * Math.PI * R) / (cw * (mob ? 1.75 : 1.85))));
     const step = 360 / n;
+    gap = ch * 1.32;                                   // lo que sube el espiral en una vuelta
+    rings = Math.max(3, Math.ceil((vh * (pin ? 2.2 : 1.4)) / gap) + 1);
+    const total = n * rings;
     let seed = 7;
     const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     cyl.textContent = '';
     cards = [];
-    let k = 0;
-    // paso primo con la cantidad de piezas: vecinas y filas nunca repiten la misma imagen
+    // paso primo con la cantidad de piezas: vecinas y vueltas nunca repiten la misma imagen
     const g = (x, y) => (y ? g(y, x % y) : x);
     let stride = 7; while (g(stride, list.length) !== 1 || stride === n % list.length) stride += 2;
     const frag = document.createDocumentFragment();
-    for (let r = 0; r < rings; r++) {
-      for (let i = 0; i < n; i++) {
-        const name = list[(k++ * stride) % list.length];
-        const land = name.startsWith('web-');
-        const w = land ? cw * 1.42 : cw, h = land ? w * .69 : cw * 1.25;
-        const a = (i + (r % 2) * .5 + (rnd() - .5) * .45) * step;
-        const y = (r - (rings - 1) / 2) * gap + (rnd() - .5) * cw * .35;
-        const f = document.createElement('figure');
-        f.className = 'chero__card';
-        f.style.width = w.toFixed(1) + 'px';
-        f.style.height = h.toFixed(1) + 'px';
-        f.style.transform = `translate3d(${(-w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0) rotateY(${a.toFixed(2)}deg) translateZ(${(-R).toFixed(1)}px)`;
-        const img = new Image();
-        img.decoding = 'async';
-        img.alt = '';
-        img.width = land ? 640 : 520; img.height = land ? 440 : 650;
-        img.src = D + name + '.webp';
-        f.appendChild(img);
-        frag.appendChild(f);
-        cards.push({ el: f, a, img });
-      }
+    for (let k = 0; k < total; k++) {
+      const name = list[(k * stride) % list.length];
+      const land = name.startsWith('web-');
+      const w = land ? cw * 1.42 : cw, h = land ? w * .69 : ch;
+      const a = k * step + (rnd() - .5) * step * .18;
+      const y = (total / 2 - k) * (gap / n) + (rnd() - .5) * ch * .06;
+      const f = document.createElement('figure');
+      f.className = 'chero__card';
+      f.style.width = w.toFixed(1) + 'px';
+      f.style.height = h.toFixed(1) + 'px';
+      f.style.transform = `translate3d(${(-w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0) rotateY(${a.toFixed(2)}deg) translateZ(${(-R).toFixed(1)}px)`;
+      const img = new Image();
+      img.decoding = 'async';
+      img.alt = '';
+      img.width = land ? 640 : 520; img.height = land ? 440 : 650;
+      img.src = D + name + '.webp';
+      f.appendChild(img);
+      frag.appendChild(f);
+      cards.push({ el: f, a, img });
     }
     cyl.appendChild(frag);
     // cada pieza aparece cuando su imagen ya está lista (nunca un cuadro vacío)

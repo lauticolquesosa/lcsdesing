@@ -64,33 +64,35 @@ const LCS_CHROME = (function () {
   const t = (es, en) => `data-es="${es}" data-en="${en}"`;
 
   function header(section, page) {
-    const NAV = NAVS[section] || NAVS.portal;
+    const inPath = section !== 'portal' && NAVS[section];
     const cur = (k) => (k === page ? ' aria-current="page"' : '');
-    // en la portada el logo ya está grande en el hero: el header va sin logo
-    const home = section === 'portal' ? [] : [{ key: 'home', ...HOMES[section] }];
-    // dentro de un camino, el primer link lleva a su home (Branding / Diseño web)
-    const links = [...home, ...NAV].map(n => `<li><a href="${n.href}"${cur(n.key)} ${t(n.es, n.en)}>${n.es}</a></li>`).join('');
-    // selector para pasar al otro camino sin volver a la portada
-    const sw = section === 'portal' ? '' : `<nav class="pswitch" aria-label="Área del estudio">${
+    // primer nivel: los cuatro caminos, siempre iguales y en el mismo lugar
+    const paths = PATHS.map(k => {
+      const on = k === section ? (page === 'home' ? ' aria-current="page"' : ' aria-current="true"') : '';
+      return `<li><a href="${HOMES[k].href}"${on} ${t(SHORT[k][0], SHORT[k][1])}>${SHORT[k][0]}</a></li>`;
+    }).join('');
+    // segundo nivel: las páginas del camino actual, más chicas y separadas por una línea
+    const sub = inPath ? `<span class="hd__sep" aria-hidden="true"></span><ul class="hd__sub">${
+      NAVS[section].map(n => `<li><a href="${n.href}"${cur(n.key)} ${t(n.es, n.en)}>${n.es}</a></li>`).join('')}</ul>` : '';
+    const sw = `<nav class="pswitch" aria-label="Área del estudio">${
       PATHS.map(k => `<a href="${HOMES[k].href}"${k === section ? ' aria-current="true"' : ''} ${t(SHORT[k][0], SHORT[k][1])}>${SHORT[k][0]}</a>`).join('')}</nav>`;
-    const menuLinks = [...home, ...NAV, CONTACT]
+    const menuLinks = [...(inPath ? NAVS[section] : PATHS.map(k => ({ key: k, ...HOMES[k] }))), CONTACT]
       .map(n => `<li><a href="${n.href}"${cur(n.key)} ${t(n.es, n.en)}>${n.es}</a></li>`).join('');
 
     // Encabezado flotante: una píldora oscura centrada arriba con el logo,
-    // las secciones, el selector de camino y Contacto. En la portada entra
-    // plegada (solo el logo) y se despliega sola (ver mono.css, «HEADER»).
+    // los cuatro caminos, las páginas del camino actual y Contacto. En la
+    // portada entra plegada (solo el logo) y se despliega sola.
     return `
       <a class="skip" href="#main" ${t('Saltar al contenido', 'Skip to content')}>Saltar al contenido</a>
-      <header class="hd" data-nav="${section}">
+      <header class="hd${inPath ? ' hd--sub' : ''}" data-nav="${section}">
         <div class="hd__pill">
           <a class="hd__logo" href="/" aria-label="LCS — Inicio">
             <img src="/assets/logo-lcs-pantera-negro.webp" alt="LCS" width="1200" height="372">
           </a>
           <div class="hd__fold"><div class="hd__fold-in">
             <nav class="hd__nav" aria-label="Principal">
-              <ul class="hd__links">${links}</ul>
+              <ul class="hd__links">${paths}</ul>${sub}
             </nav>
-            ${sw}
             <a class="hd__cta" href="${CONTACT.href}"${cur(CONTACT.key)} ${t(CONTACT.es, CONTACT.en)}>${CONTACT.es}</a>
           </div></div>
           <button class="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
