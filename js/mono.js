@@ -76,22 +76,24 @@ const LCS_CHROME = (function () {
     const menuLinks = [...home, ...NAV, CONTACT]
       .map(n => `<li><a href="${n.href}"${cur(n.key)} ${t(n.es, n.en)}>${n.es}</a></li>`).join('');
 
+    // Encabezado flotante: una píldora oscura centrada arriba con el logo,
+    // las secciones, el selector de camino y Contacto. En la portada entra
+    // plegada (solo el logo) y se despliega sola (ver mono.css, «HEADER»).
     return `
       <a class="skip" href="#main" ${t('Saltar al contenido', 'Skip to content')}>Saltar al contenido</a>
       <header class="hd" data-nav="${section}">
-        <div class="wrap hd__in">
-          <div class="hd__start">
-            ${page === 'portal' ? '' : `<a class="hd__logo" href="/" aria-label="LCS — Inicio">
-              <img src="/assets/logo-lcs-pantera-negro.webp" alt="LCS" width="1200" height="372">
-            </a>`}
-          </div>
-          <nav class="hd__nav" aria-label="Principal">
-            <ul class="hd__links">${links}</ul>
-          </nav>
-          <div class="hd__end">
+        <div class="hd__pill">
+          <a class="hd__logo" href="/" aria-label="LCS — Inicio">
+            <img src="/assets/logo-lcs-pantera-negro.webp" alt="LCS" width="1200" height="372">
+          </a>
+          <div class="hd__fold"><div class="hd__fold-in">
+            <nav class="hd__nav" aria-label="Principal">
+              <ul class="hd__links">${links}</ul>
+            </nav>
             ${sw}
-            <button class="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
-          </div>
+            <a class="hd__cta" href="${CONTACT.href}"${cur(CONTACT.key)} ${t(CONTACT.es, CONTACT.en)}>${CONTACT.es}</a>
+          </div></div>
+          <button class="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
         </div>
       </header>
       <nav class="mm" id="mm" aria-label="Menú">

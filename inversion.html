@@ -42,19 +42,18 @@
 <!--chrome-->
       <a class="skip" href="#main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
       <header class="hd" data-nav="web">
-        <div class="wrap hd__in">
-          <div class="hd__start">
-            <a class="hd__logo" href="/" aria-label="LCS — Inicio">
-              <img src="/assets/logo-lcs-pantera-negro.webp" alt="LCS" width="1200" height="372">
-            </a>
-          </div>
-          <nav class="hd__nav" aria-label="Principal">
-            <ul class="hd__links"><li><a href="/diseno-web" data-es="Diseño web" data-en="Web design">Diseño web</a></li><li><a href="/servicios" data-es="Servicios" data-en="Services">Servicios</a></li><li><a href="/proyectos" data-es="Proyectos" data-en="Work">Proyectos</a></li><li><a href="/inversion" aria-current="page" data-es="Inversión" data-en="Investment">Inversión</a></li></ul>
-          </nav>
-          <div class="hd__end">
+        <div class="hd__pill">
+          <a class="hd__logo" href="/" aria-label="LCS — Inicio">
+            <img src="/assets/logo-lcs-pantera-negro.webp" alt="LCS" width="1200" height="372">
+          </a>
+          <div class="hd__fold"><div class="hd__fold-in">
+            <nav class="hd__nav" aria-label="Principal">
+              <ul class="hd__links"><li><a href="/diseno-web" data-es="Diseño web" data-en="Web design">Diseño web</a></li><li><a href="/servicios" data-es="Servicios" data-en="Services">Servicios</a></li><li><a href="/proyectos" data-es="Proyectos" data-en="Work">Proyectos</a></li><li><a href="/inversion" aria-current="page" data-es="Inversión" data-en="Investment">Inversión</a></li></ul>
+            </nav>
             <nav class="pswitch" aria-label="Área del estudio"><a href="/branding" data-es="Branding" data-en="Branding">Branding</a><a href="/diseno-web" aria-current="true" data-es="Web" data-en="Web">Web</a><a href="/redes-sociales" data-es="Redes" data-en="Social">Redes</a><a href="/edicion-de-video" data-es="Video" data-en="Video">Video</a></nav>
-            <button class="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
-          </div>
+            <a class="hd__cta" href="/contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+          </div></div>
+          <button class="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
         </div>
       </header>
       <nav class="mm" id="mm" aria-label="Menú">
@@ -265,5 +264,6 @@
 
 <script src="/js/hero-fx.js" defer></script>
 <script src="/js/mono.js" defer></script>
+<script src="/js/view.js" defer></script>
 </body>
 </html>
