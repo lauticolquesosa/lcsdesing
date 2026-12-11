@@ -270,9 +270,8 @@ ALTS.update({MM + k + '.webp': v for k, v in {
 def case_main(p, nxt):
     its = p['items']
     alts = [ALTS.get(it['src']) or ALTS.get(re.sub(r'-(800|1400|2000)\.webp$', '', it['src']), f"{p['name']}, pieza {i + 1}") for i, it in enumerate(its)]
-    # filas: portada de dos piezas, después 3 · 2 · 3 … (las horizontales de a dos)
-    land = ratio_cls(its[0]['w'], its[0]['h']) == 'l'
-    pat = [1, 2, 2, 2, 1] if land else [2, 3, 2, 3, 2]
+    # cada pieza sola y a pantalla completa, también las verticales (pedido de Lauti, 2026-12-11)
+    pat = [1]
     out, i, k = [], 0, 0
     while i < len(its):
         n = min(pat[k % len(pat)], len(its) - i)

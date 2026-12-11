@@ -135,7 +135,16 @@
       el.style.setProperty('--ar', (it.w / it.h).toFixed(4));
       wrap.appendChild(el);
       body.appendChild(wrap);
-    } else rows(p.items, innerWidth - 16).forEach(r => {
+    } else if (p.group === 'branding') p.items.forEach(it => {
+      // branding: cada pieza sola, a pantalla completa (las verticales también)
+      const row = document.createElement('div');
+      row.className = 'lview__row lview__row--full';
+      const el = media(it);
+      el.style.setProperty('--ar', (it.w / it.h).toFixed(4));
+      row.appendChild(el);
+      body.appendChild(row);
+    });
+    else rows(p.items, innerWidth - 16).forEach(r => {
       if (r.length === 1 && r[0].long) { body.appendChild(media(r[0])); return; }
       const row = document.createElement('div');
       row.className = 'lview__row';
