@@ -37,7 +37,7 @@
   // mezcla en peine: una de cada lista por turno, así nunca quedan dos parecidas juntas
   const comb = (...lists) => { const out = []; const n = Math.max(...lists.map(l => l.length)); for (let i = 0; i < n; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); }); return out; };
   const SETS = {
-    home: comb(LV, W.slice(0, 7), YM, V.slice(0, 6), AC.slice(0, 4), MM),
+    home: comb(LV, W.slice(0, 7), YM, ['vid-iphone', 'vid-spotify', 'vid-pedidosya', 'vid-arruinarse'], AC.slice(0, 4), MM),
     branding: comb(LV, YM, MM),
     web: comb(W.slice(0, 6), W.slice(6)),
     redes: comb(AC, BA),
@@ -59,7 +59,7 @@
     const n = Math.max(7, Math.round((2 * Math.PI * R) / (cw * (mob ? 1.75 : 1.85))));
     const step = 360 / n;
     gap = ch * 1.32;                                   // lo que sube el espiral en una vuelta
-    rings = Math.max(3, Math.ceil((vh * (pin ? 2.2 : 1.4)) / gap) + 1);
+    rings = Math.max(3, Math.ceil((vh * (pin ? 1.7 : 1.4)) / gap) + 1);
     const total = n * rings;
     let seed = 7;
     const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -87,19 +87,20 @@
       img.src = D + name + '.webp';
       f.appendChild(img);
       frag.appendChild(f);
-      cards.push({ el: f, a, img });
+      cards.push({ el: f, a, img, o: -1 });
     }
     cyl.appendChild(frag);
     // cada pieza aparece cuando su imagen ya está lista (nunca un cuadro vacío)
     const delay = document.documentElement.classList.contains('intro-on') ? 1500 : 150;
     cards.forEach((c, i) => {
-      const show = () => setTimeout(() => c.el.classList.add('is-in'), reduce ? 0 : delay + (i % 12) * 60);
+      // tras aparecer se quita la transición: la opacidad por profundidad cambia en cada cuadro
+      const show = () => setTimeout(() => { c.el.classList.add('is-in'); setTimeout(() => c.el.classList.add('is-set'), 1300); }, reduce ? 0 : delay + (i % 12) * 60);
       if (c.img.complete) show(); else { c.img.onload = show; c.img.onerror = () => c.el.remove(); }
     });
   }
 
   /* ---------- movimiento ---------- */
-  let rot = 0, auto = 0, sp = 0, mx = 0, my = 0, smx = 0, smy = 0, last = 0, raf = 0, visible = true, built = false;
+  let hfv = '', rot = 0, auto = 0, sp = 0, mx = 0, my = 0, smx = 0, smy = 0, last = 0, raf = 0, visible = true, built = false;
   const progress = () => {
     if (!pin) { const r = hero.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height))) * .6; }
     const r = hero.getBoundingClientRect();
@@ -114,18 +115,21 @@
     smx += (mx - smx) * .06; smy += (my - smy) * .06;
     const target = auto + sp * 210 + smx * 10;
     rot += (target - rot) * .12;
-    const lift = -sp * gap * (pin ? 1.6 : .8);
+    const lift = -sp * gap * (pin ? 1.1 : .8);
     cyl.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0) rotateX(${(smy * -3.5).toFixed(2)}deg) rotateY(${rot.toFixed(2)}deg)`;
     // las del fondo, más apagadas; las de los costados, plenas
     for (const c of cards) {
       const cos = Math.cos((c.a + rot) * Math.PI / 180);
-      c.el.style.setProperty('--o', (cos > 0 ? 1 - cos * .5 : 1).toFixed(2));
+      // en pasos de 0,05 y solo si cambió: menos recálculo de estilos por cuadro
+      const o = Math.round((cos > 0 ? 1 - cos * .5 : 1) * 20) / 20;
+      if (o !== c.o) { c.o = o; c.el.style.setProperty('--o', o); }
     }
     phrases(p);
     // el texto del hero se apaga y sube mientras el hero se va: nunca queda debajo del panel claro
     const hr = hero.getBoundingClientRect(), hh = Math.min(hr.height, innerHeight);
     const hf = Math.min(1, Math.max(0, (hr.bottom - hh * .3) / (hh * .55)));
-    hero.style.setProperty('--hf', hf.toFixed(3));
+    const hv = hf.toFixed(2);
+    if (hv !== hfv) { hfv = hv; hero.style.setProperty('--hf', hv); }
     if (visible && !document.hidden && !reduce) raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
